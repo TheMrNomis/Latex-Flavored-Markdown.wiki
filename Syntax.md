@@ -98,3 +98,71 @@ will be translated by :
         \item[Candide :] main character of the novel
         \item[Pangloss :] friend of Candide
     \end{description}
+
+##Notes about lists
+###Paragraphs in lists
+Items are not limited to one line. Therefore, you can put multiple paragraphs into an item. Simply indent the paragraphs by the column number of the first letter of the first line in your item.
+
+example :
+
+    * item 1
+    * long item 2
+      second line of the long item 2
+      third line
+
+      second paragraph (also in the long item 2)
+    
+    following paragraph (NOT in the list)
+
+###Nested lists
+You can add a sublist inside another list (and so on). Just indent the inside list by the indentation of the outside list plus at least two spaces (or a tab).
+
+example :
+
+    * item 1.1
+    * item 1.2
+      * item 1.2.1
+      * item 1.2.2
+    * item 1.3
+
+Note : you can put more than 2 spaces (some prefer 4 spaces indentation). Just be sure to be consistent, because if you put a list indented by 0, followed by a list indented by 4, and juste after that, a list indented by 2, it will form a new list, at the same level as your 4-indented list.
+
+It will be problematic if you need another 4-indented list, because it will be more indented than the first.
+
+example :
+
+    * item 1.1
+    * item 1.2
+        * item 1.2.1(1)
+        * item 1.2.2(1)
+      * item 1.2.1(2)
+        * item 1.2.1(1).1
+    * item 1.3
+
+which will be translated as :
+
+    \begin{itemize}
+        \item item 1.1
+        \item item 1.2
+        \begin{itemize}
+            \item item 1.2.1(1)
+            \item item 1.2.2(1)
+        \end{itemize}
+        \begin{itemize}
+            \item item 1.2.1(2)
+            \begin{itemize}
+                \item item 1.2.1(2).1
+            \end{itemize}
+        \end{itemize}
+        \item item 1.3
+    \end{itemize}
+
+which will look something like that :
+
+    - item 1.1
+    - item 1.2
+        - item 1.2.1(1)
+        - item 1.2.2(1)
+        - item 1.2.1(2)
+            - item 1.2.1(2).1
+    - item 3
